@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="EmployeeForm">
+    <Title>Employee Information Form</Title>
+    <FormContainer id="formContainer1">
+      <FormElement id="formElement1">
+        <Label text="Employee ID" id="label1"/>
+        <InputField id="employeeId" value="{/employee/id}" editable="false"/>
+      </FormElement>
+      <FormElement id="formElement2">
+        <Label text="First Name" id="label2"/>
+        <InputField id="firstName" value="{/employee/firstName}"/>
+      </FormElement>
+      <FormElement id="formElement3">
+        <Label text="Last Name" id="label3"/>
+        <InputField id="lastName" value="{/employee/lastName}"/>
+      </FormElement>
+      <FormElement id="formElement4">
+        <Label text="Email" id="label4"/>
+        <InputField id="email" value="{/employee/email}"/>
+      </FormElement>
+      <FormElement id="formElement5">
+        <Label text="Department" id="label5"/>
+        <DropDownByKey id="department" key="{/employee/department}" text="{/employee/departmentText}"/>
+      </FormElement>
+      <FormElement id="formElement6">
+        <Label text="Hire Date" id="label6"/>
+        <InputField id="hireDate" value="{/employee/hireDate}" type="date"/>
+      </FormElement>
+      <FormElement id="formElement7">
+        <Label text="Salary" id="label7"/>
+        <InputField id="salary" value="{/employee/salary}" type="number"/>
+      </FormElement>
+    </FormContainer>
+    <Button id="saveButton" text="Save" press="onSave"/>
+    <MessageArea id="messageArea"/>
+  </View>
+  <Controller name="EmployeeFormController">
+    <!-- Methods -->
+    <Method name="onSave">
+      <!--Implementation to save employee data-->
+      <![CDATA[
+        try {
+          //  Save the employee data using appropriate WD API calls.
+          wdContext.currentEmployee().save();
+          wdComponentAPI.getMessageManager().reportSuccess("Employee data saved successfully!");
+        } catch (Exception e) {
+          wdComponentAPI.getMessageManager().reportException(e,true);
+        }
+      ]]>
+    </Method>
+
+    <Method name="onInit">
+      <![CDATA[
+        // Initialize context node with test data.
+        wdContext.nodeEmployee().bind(wdContext.createEmployee());
+        wdContext.currentEmployee().setID("12345");
+        wdContext.currentEmployee().setFirstName("John");
+        wdContext.currentEmployee().setLastName("Doe");
+        wdContext.currentEmployee().setEmail("john.doe@example.com");
+        wdContext.currentEmployee().setDepartment("IT");
+        wdContext.currentEmployee().setDepartmentText("Information Technology");
+        wdContext.currentEmployee().setHireDate("2023-10-26");
+        wdContext.currentEmployee().setSalary(60000);
+      ]]>
+    </Method>
+
+  </Controller>
+</WebDynpro>
